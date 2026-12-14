@@ -1,6 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocProvider;
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_app/shared/cubit/cubit.dart';
+import 'package:news_app/shared/cubit/states.dart';
 
 class NewsLayout extends StatelessWidget {
   const NewsLayout({super.key});
@@ -9,7 +10,33 @@ class NewsLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => NewsCubit(),
-      child: Scaffold(appBar: AppBar(title: Text('News App'))),
+      child: BlocConsumer<NewsCubit, NewsStates>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          return Scaffold(
+            appBar: AppBar(
+              title: Text('News App'),
+              actions: [
+                IconButton(onPressed: () {}, icon: Icon(Icons.search)),
+                IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.settings_brightness_rounded),
+                ),
+              ],
+            ),
+            bottomNavigationBar: BottomNavigationBar(
+              currentIndex: context.read<NewsCubit>().currentIndex,
+              items: context.read<NewsCubit>().bottomNavigationBarItem,
+              onTap: (index) {
+                context.read<NewsCubit>().changeBottomNavBar(index);
+              },
+            ),
+            body: context
+                .read<NewsCubit>()
+                .screens[context.read<NewsCubit>().currentIndex],
+          );
+        },
+      ),
     );
   }
 }

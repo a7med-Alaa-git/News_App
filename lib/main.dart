@@ -11,14 +11,26 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         appBarTheme: AppBarThemeData(
+          actionsIconTheme: IconThemeData(size: 30),
           backgroundColor: Colors.white,
           elevation: 0,
+          titleTextStyle: TextStyle(
+            fontSize: 25,
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         scaffoldBackgroundColor: Colors.white,
+        bottomNavigationBarTheme: BottomNavigationBarThemeData(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.deepOrange,
+        ),
       ),
-
       home: const NewsLayout(),
     );
   }
