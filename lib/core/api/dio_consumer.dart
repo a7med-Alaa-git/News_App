@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:news_app/core/api/api_consumer.dart';
+import 'package:news_app/core/error/exceptioms.dart';
 
 class DioConsumer extends ApiConsumer {
   final Dio dio;
@@ -20,37 +21,10 @@ class DioConsumer extends ApiConsumer {
       );
       return respons.data;
     } on DioException catch (e) {
-      switch (e.type) {
-        case DioExceptionType.connectionTimeout:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.sendTimeout:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.receiveTimeout:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.badCertificate:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.badResponse:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.cancel:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.connectionError:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.unknown:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-        case DioExceptionType.transformTimeout:
-          // TODO: Handle this case.
-          throw UnimplementedError();
-      }
+      handleDioException(e);
     }
   }
 
-
 }
+
+// https://newsapi.org/v2/top-headlines?apiKey=a68f68c6ba484697a189d0ff16567d67&q=sports
