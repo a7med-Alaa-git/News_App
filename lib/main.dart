@@ -14,6 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         appBarTheme: AppBarThemeData(
+          scrolledUnderElevation: 0,
           actionsIconTheme: IconThemeData(size: 30),
           backgroundColor: Colors.white,
           elevation: 0,

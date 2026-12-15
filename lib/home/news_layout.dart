@@ -22,7 +22,7 @@ class NewsLayout extends StatelessWidget {
                 IconButton(onPressed: () {}, icon: Icon(Icons.search)),
                 IconButton(
                   onPressed: () {},
-                  icon: Icon(Icons.settings_brightness_rounded),
+                  icon: Icon(Icons.brightness_4_outlined),
                 ),
               ],
             ),

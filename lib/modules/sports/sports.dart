@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:news_app/shared/components/news_item_list_view.dart';
 
 class SportsNews extends StatelessWidget {
   const SportsNews({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Text('SportsNews');
+    return NewsItemListView();
   }
 }

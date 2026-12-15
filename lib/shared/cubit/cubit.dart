@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/api/api_consumer.dart';
 import 'package:news_app/modules/business/business.dart';
 import 'package:news_app/modules/general/general.dart';
-import 'package:news_app/modules/science/business.dart';
-import 'package:news_app/modules/sports/business.dart';
+import 'package:news_app/modules/science/science.dart';
+import 'package:news_app/modules/sports/sports.dart';
 import 'package:news_app/shared/cubit/states.dart';
 
 class NewsCubit extends Cubit<NewsStates> {

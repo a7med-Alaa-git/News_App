@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:news_app/shared/components/news_item_list_view.dart';
 
 class ScienceNews extends StatelessWidget {
   const ScienceNews({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Text('ScienceNews');
+    return NewsItemListView();
   }
 }
