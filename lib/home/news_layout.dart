@@ -36,6 +36,13 @@ class NewsLayout extends StatelessWidget {
             body: context
                 .read<NewsCubit>()
                 .screens[context.read<NewsCubit>().currentIndex],
+
+            floatingActionButton: FloatingActionButton(
+              onPressed: () {
+                context.read<NewsCubit>().getData();
+              },
+              child: Icon(Icons.add),
+            ),
           );
         },
       ),

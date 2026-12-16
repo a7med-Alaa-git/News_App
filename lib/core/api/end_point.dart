@@ -6,8 +6,9 @@ class EndPoint {
 class ApiKeys {
   static String errorMessage = 'message';
   static String status = 'status';
-  static String apiKey = 'a68f68c6ba484697a189d0ff16567d67';
+  static String apiKeyValue = 'a68f68c6ba484697a189d0ff16567d67';
   static String searchKey = 'q';
+  static String apiKey = 'apiKey';
   static String sportsKey = 'sports';
   static String scienceKey = 'science';
   static String generalKey = 'general';

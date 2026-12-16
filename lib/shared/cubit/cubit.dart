@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/api/api_consumer.dart';
+import 'package:news_app/core/api/end_point.dart';
+import 'package:news_app/core/error/exceptioms.dart';
 import 'package:news_app/modules/business/business.dart';
 import 'package:news_app/modules/general/general.dart';
 import 'package:news_app/modules/science/science.dart';
@@ -35,4 +37,22 @@ class NewsCubit extends Cubit<NewsStates> {
     ScienceNews(),
     SportsNews(),
   ];
+  List<dynamic> business = [];
+  void getData() async {
+    emit(GetDataLoadingState());
+    try {
+      final respons = await api.get(
+        EndPoint.topHeadLines,
+        queryParametiers: {
+          ApiKeys.searchKey: ApiKeys.businessKey,
+          ApiKeys.apiKey: ApiKeys.apiKeyValue,
+        },
+      );
+      business = respons['articles'];
+      print(business[0]['title']);
+      emit(GetDataSuccessState());
+    } on ServerException catch (e) {
+      emit(GetDataFailureState(errorMessage: e.errorModel.message));
+    }
+  }
 }
