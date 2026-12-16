@@ -1,7 +1,8 @@
 abstract class ApiConsumer {
   Future get(
     String path, {
-    Object? data,
+    dynamic data,
     Map<String, dynamic>? queryParametiers,
+    bool isFormData = false,
   });
 }

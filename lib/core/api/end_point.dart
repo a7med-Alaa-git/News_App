@@ -1,0 +1,15 @@
+class EndPoint {
+  static String baseUrl = 'https://newsapi.org/v2';
+  static String topHeadLines = '/top-headlines';
+}
+
+class ApiKeys {
+  static String errorMessage = 'message';
+  static String status = 'status';
+  static String apiKey = 'a68f68c6ba484697a189d0ff16567d67';
+  static String searchKey = 'q';
+  static String sportsKey = 'sports';
+  static String scienceKey = 'science';
+  static String generalKey = 'general';
+  static String businessKey = 'business';
+}
