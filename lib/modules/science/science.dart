@@ -13,8 +13,8 @@ class ScienceNews extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         return NewsItemListView(
-          atricleModel: NewsCubit.get(context).businessArticlList,
-          image: 'https://static.vecteezy.com/system/resources/thumbnails/072/981/516/small/reaching-financial-heights-business-executive-surveying-data-driven-cityscape-photo.jpeg',
+          atricleModel: NewsCubit.get(context).scienceArticlList,
+          image: 'https://img.magnific.com/free-vector/hand-drawn-science-education-background_23-2148499325.jpg?semt=ais_hybrid&w=740&q=80',
         );
       },
     );

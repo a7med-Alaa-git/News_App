@@ -13,13 +13,16 @@ class NewsItem extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 120,
-            height: 120,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image: NetworkImage(atricleModel.urlToImage ?? image),
+            width: 110,
+            height: 110,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+            child: Image.network(
+              atricleModel.urlToImage ?? image,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Image(
+                image: NetworkImage(
+                  'https://img.magnific.com/free-vector/mass-media-design-concept_98292-7567.jpg?semt=ais_hybrid&w=740&q=80',
+                ),
               ),
             ),
           ),
@@ -35,7 +38,7 @@ class NewsItem extends StatelessWidget {
                       atricleModel.title,
                       style: TextStyle(
                         overflow: TextOverflow.ellipsis,
-                        fontSize: 25,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                       maxLines: 3,

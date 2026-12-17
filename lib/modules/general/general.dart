@@ -13,8 +13,8 @@ class GeneralNews extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         return NewsItemListView(
-          atricleModel: NewsCubit.get(context).businessArticlList,
-          image: 'https://static.vecteezy.com/system/resources/thumbnails/072/981/516/small/reaching-financial-heights-business-executive-surveying-data-driven-cityscape-photo.jpeg',
+          atricleModel: NewsCubit.get(context).generalArticlList,
+          image: 'https://img.magnific.com/free-vector/mass-media-design-concept_98292-7567.jpg?semt=ais_hybrid&w=740&q=80',
         );
       },
     );

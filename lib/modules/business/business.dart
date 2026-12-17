@@ -14,7 +14,7 @@ class BusinessNews extends StatelessWidget {
       builder: (context, state) {
         return NewsItemListView(
           atricleModel: NewsCubit.get(context).businessArticlList,
-          image: 'https://static.vecteezy.com/system/resources/thumbnails/072/981/516/small/reaching-financial-heights-business-executive-surveying-data-driven-cityscape-photo.jpeg',
+          image: 'https://media.istockphoto.com/id/1270939616/photo/business-man-on-futuristic-network-city-technology-background.jpg?s=612x612&w=0&k=20&c=RD2nc0kZOey_58etyyYFxi8HxlXnb93WiLxVURsaWbo=',
         );
       },
     );

@@ -11,7 +11,11 @@ class NewsLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NewsCubit(api: DioConsumer(dio: Dio()))..getBusinessData(),
+      create: (context) => NewsCubit(api: DioConsumer(dio: Dio()))
+        ..getBusinessData()
+        ..getGeneralData()
+        ..getScienceData()
+        ..getSportsData(),
       child: BlocConsumer<NewsCubit, NewsStates>(
         listener: (context, state) {},
         builder: (context, state) {
@@ -36,7 +40,6 @@ class NewsLayout extends StatelessWidget {
             body: context
                 .read<NewsCubit>()
                 .screens[context.read<NewsCubit>().currentIndex],
-
           );
         },
       ),
