@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/api/api_consumer.dart';
 import 'package:news_app/core/api/end_point.dart';
 import 'package:news_app/core/error/exceptioms.dart';
+import 'package:news_app/models/atricle_model.dart';
 import 'package:news_app/modules/business/business.dart';
 import 'package:news_app/modules/general/general.dart';
 import 'package:news_app/modules/science/science.dart';
@@ -31,25 +32,33 @@ class NewsCubit extends Cubit<NewsStates> {
     emit(ChangeBottomNavBarState());
   }
 
+  List<AtricleModel> sportsArticlList = [];
+  List<AtricleModel> scienceArticlList = [];
+  List<AtricleModel> generalArticlList = [];
+  List<AtricleModel> businessArticlList = [];
+
   List<Widget> screens = [
     GeneralNews(),
     BusinessNews(),
     ScienceNews(),
     SportsNews(),
   ];
-  List<dynamic> business = [];
-  void getData() async {
+  void getBusinessData() async {
     emit(GetDataLoadingState());
     try {
-      final respons = await api.get(
+      final response = await api.get(
         EndPoint.topHeadLines,
         queryParametiers: {
-          ApiKeys.searchKey: ApiKeys.businessKey,
+          ApiKeys.categoryKey: ApiKeys.businessKey,
           ApiKeys.apiKey: ApiKeys.apiKeyValue,
         },
       );
-      business = respons['articles'];
-      print(business[0]['title']);
+      List<dynamic> articles = response['articles'];
+
+      for (var article in articles) {
+        AtricleModel atricleModel = AtricleModel.fromJson(article);
+        businessArticlList.add(atricleModel);
+      }
       emit(GetDataSuccessState());
     } on ServerException catch (e) {
       emit(GetDataFailureState(errorMessage: e.errorModel.message));

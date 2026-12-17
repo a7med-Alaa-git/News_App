@@ -8,6 +8,7 @@ class ApiKeys {
   static String status = 'status';
   static String apiKeyValue = 'a68f68c6ba484697a189d0ff16567d67';
   static String searchKey = 'q';
+  static String categoryKey = 'category';
   static String apiKey = 'apiKey';
   static String sportsKey = 'sports';
   static String scienceKey = 'science';

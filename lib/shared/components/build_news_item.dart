@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:news_app/models/atricle_model.dart';
 
 class NewsItem extends StatelessWidget {
-  const new({super.key});
+  const new({super.key, required this.atricleModel, required this.image});
+  final AtricleModel atricleModel;
+  final String image;
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +19,7 @@ class NewsItem extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               image: DecorationImage(
                 fit: BoxFit.cover,
-                image: NetworkImage(
-                  'https://cdn.pixabay.com/photo/2018/03/10/12/00/teamwork-3213924_1280.jpg',
-                ),
+                image: NetworkImage(atricleModel.urlToImage ?? image),
               ),
             ),
           ),
@@ -31,7 +32,7 @@ class NewsItem extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Title',
+                      atricleModel.title,
                       style: TextStyle(
                         overflow: TextOverflow.ellipsis,
                         fontSize: 25,
@@ -41,7 +42,7 @@ class NewsItem extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '2150/215/fh',
+                    atricleModel.publishedAt,
                     style: TextStyle(color: Colors.grey, fontSize: 15),
                   ),
                 ],
