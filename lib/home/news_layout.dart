@@ -11,11 +11,9 @@ class NewsLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NewsCubit(api: DioConsumer(dio: Dio()))
-        ..getBusinessData()
-        ..getGeneralData()
-        ..getScienceData()
-        ..getSportsData(),
+      create: (context) =>
+          NewsCubit(api: DioConsumer(dio: Dio()))..getGeneralData(),
+
       child: BlocConsumer<NewsCubit, NewsStates>(
         listener: (context, state) {},
         builder: (context, state) {

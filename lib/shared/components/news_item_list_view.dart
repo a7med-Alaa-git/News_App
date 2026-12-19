@@ -12,7 +12,7 @@ class NewsItemListView extends StatelessWidget {
     return ListView.separated(
       physics: ScrollPhysics.bouncing(),
       itemBuilder: (context, index) {
-        return NewsItem(atricleModel: atricleModel[index], image: image);
+        return  NewsItem(atricleModel: atricleModel[index], image: image);
       },
       separatorBuilder: (context, index) {
         return Padding(

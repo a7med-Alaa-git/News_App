@@ -29,6 +29,13 @@ class NewsCubit extends Cubit<NewsStates> {
   int currentIndex = 0;
   void changeBottomNavBar(int index) {
     currentIndex = index;
+    if (index == 1) {
+      getBusinessData();
+    } else if (index == 2) {
+      getScienceData();
+    } else if (index == 3) {
+      getSportsData();
+    }
     emit(ChangeBottomNavBarState());
   }
 

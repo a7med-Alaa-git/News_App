@@ -13,9 +13,9 @@ class SportsNews extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         return NewsItemListView(
-          atricleModel: NewsCubit.get(context).sportsArticlList,
-          image: 'https://img.magnific.com/free-vector/hand-drawn-science-education-background_23-2148499325.jpg?semt=ais_hybrid&w=740&q=80',
-        );
+                atricleModel: NewsCubit.get(context).sportsArticlList,
+                image: 'https://img.magnific.com/free-vector/hand-drawn-science-education-background_23-2148499325.jpg?semt=ais_hybrid&w=740&q=80',
+              );
       },
     );
   }

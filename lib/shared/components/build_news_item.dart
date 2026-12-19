@@ -12,16 +12,20 @@ class NewsItem extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
-          Container(
-            width: 110,
-            height: 110,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-            child: Image.network(
-              atricleModel.urlToImage ?? image,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Image(
-                image: NetworkImage(
-                  'https://img.magnific.com/free-vector/mass-media-design-concept_98292-7567.jpg?semt=ais_hybrid&w=740&q=80',
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              width: 110,
+              height: 110,
+
+              child: Image.network(
+                atricleModel.urlToImage ?? image,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Image(
+                  image: NetworkImage(
+                    'https://img.magnific.com/free-vector/mass-media-design-concept_98292-7567.jpg?semt=ais_hybrid&w=740&q=80',
+                  ),
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
