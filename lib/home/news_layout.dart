@@ -19,7 +19,7 @@ class NewsLayout extends StatelessWidget {
         builder: (context, state) {
           return Scaffold(
             appBar: AppBar(
-              title: Text('News App'),
+              title: Text('News Cloud'),
               actions: [
                 IconButton(onPressed: () {}, icon: Icon(Icons.search)),
                 IconButton(
