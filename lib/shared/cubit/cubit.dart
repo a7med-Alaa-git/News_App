@@ -1,3 +1,4 @@
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/api/api_consumer.dart';
@@ -51,91 +52,116 @@ class NewsCubit extends Cubit<NewsStates> {
     SportsNews(),
   ];
 
-  void getBusinessData() async {
-    emit(GetBusinessDataLoadingState());
+  Future<List<AtricleModel>> getBusinessData() async {
     try {
-      final response = await api.get(
-        EndPoint.topHeadLines,
-        queryParametiers: {
-          ApiKeys.categoryKey: ApiKeys.businessKey,
-          ApiKeys.apiKey: ApiKeys.apiKeyValue,
-        },
-      );
-      List<dynamic> articles = response['articles'];
-
-      for (var article in articles) {
-        AtricleModel atricleModel = AtricleModel.fromJson(article);
-        businessArticlList.add(atricleModel);
+      emit(GetBusinessDataLoadingState());
+      if (businessArticlList.isEmpty) {
+        final response = await api.get(
+          EndPoint.topHeadLines,
+          queryParametiers: {
+            ApiKeys.categoryKey: ApiKeys.businessKey,
+            ApiKeys.apiKey: ApiKeys.apiKeyValue,
+          },
+        );
+        emit(GetBusinessDataSuccessState());
+        List<dynamic> articles = response['articles'];
+        for (var article in articles) {
+          AtricleModel atricleModel = AtricleModel.fromJson(article);
+          businessArticlList.add(atricleModel);
+        }
+      } else {
+        emit(GetBusinessDataSuccessState());
       }
-      emit(GetBusinessDataSuccessState());
     } on ServerException catch (e) {
       emit(GetBusinessDataFailureState(errorMessage: e.errorModel.message));
     }
+    return businessArticlList;
   }
 
-  void getGeneralData() async {
-    emit(GetGeneralDataLoadingState());
+  Future<List<AtricleModel>> getGeneralData() async {
     try {
-      final response = await api.get(
-        EndPoint.topHeadLines,
-        queryParametiers: {
-          ApiKeys.categoryKey: ApiKeys.generalKey,
-          ApiKeys.apiKey: ApiKeys.apiKeyValue,
-        },
-      );
-      List<dynamic> articles = response['articles'];
-
-      for (var article in articles) {
-        AtricleModel atricleModel = AtricleModel.fromJson(article);
-        generalArticlList.add(atricleModel);
+      emit(GetGeneralDataLoadingState());
+      if (generalArticlList.isEmpty) {
+        final response = await api.get(
+          EndPoint.topHeadLines,
+          queryParametiers: {
+            ApiKeys.categoryKey: ApiKeys.generalKey,
+            ApiKeys.apiKey: ApiKeys.apiKeyValue,
+          },
+        );
+        emit(GetGeneralDataSuccessState());
+        List<dynamic> articles = response['articles'];
+        for (var article in articles) {
+          AtricleModel atricleModel = AtricleModel.fromJson(article);
+          generalArticlList.add(atricleModel);
+        }
+      } else {
+        emit(GetGeneralDataSuccessState());
       }
-      emit(GetGeneralDataSuccessState());
     } on ServerException catch (e) {
       emit(GetGeneralDataFailureState(errorMessage: e.errorModel.message));
     }
+    return generalArticlList;
   }
 
-  void getSportsData() async {
-    emit(GetSportsDataLoadingState());
+  Future<List<AtricleModel>> getSportsData() async {
     try {
-      final response = await api.get(
-        EndPoint.topHeadLines,
-        queryParametiers: {
-          ApiKeys.categoryKey: ApiKeys.sportsKey,
-          ApiKeys.apiKey: ApiKeys.apiKeyValue,
-        },
-      );
-      List<dynamic> articles = response['articles'];
-
-      for (var article in articles) {
-        AtricleModel atricleModel = AtricleModel.fromJson(article);
-        sportsArticlList.add(atricleModel);
+      emit(GetSportsDataLoadingState());
+      if (sportsArticlList.isEmpty) {
+        final response = await api.get(
+          EndPoint.topHeadLines,
+          queryParametiers: {
+            ApiKeys.categoryKey: ApiKeys.sportsKey,
+            ApiKeys.apiKey: ApiKeys.apiKeyValue,
+          },
+        );
+        emit(GetSportsDataSuccessState());
+        List<dynamic> articles = response['articles'];
+        for (var article in articles) {
+          AtricleModel atricleModel = AtricleModel.fromJson(article);
+          sportsArticlList.add(atricleModel);
+        }
+      } else {
+        emit(GetSportsDataSuccessState());
       }
-      emit(GetSportsDataSuccessState());
     } on ServerException catch (e) {
       emit(GetSportsDataFailureState(errorMessage: e.errorModel.message));
     }
+    return sportsArticlList;
   }
 
-  void getScienceData() async {
-    emit(GetScienceDataLoadingState());
-    try {
-      final response = await api.get(
-        EndPoint.topHeadLines,
-        queryParametiers: {
-          ApiKeys.categoryKey: ApiKeys.scienceKey,
-          ApiKeys.apiKey: ApiKeys.apiKeyValue,
-        },
-      );
-      List<dynamic> articles = response['articles'];
 
-      for (var article in articles) {
-        AtricleModel atricleModel = AtricleModel.fromJson(article);
-        scienceArticlList.add(atricleModel);
+
+
+
+
+
+
+
+  Future<List<AtricleModel>> getScienceData() async {
+    try {
+      emit(GetScienceDataLoadingState());
+
+      if (scienceArticlList.isEmpty) {
+        final response = await api.get(
+          EndPoint.topHeadLines,
+          queryParametiers: {
+            ApiKeys.categoryKey: ApiKeys.scienceKey,
+            ApiKeys.apiKey: ApiKeys.apiKeyValue,
+          },
+        );
+        emit(GetScienceDataSuccessState());
+        List<dynamic> articles = response['articles'];
+        for (var article in articles) {
+          AtricleModel atricleModel = AtricleModel.fromJson(article);
+          scienceArticlList.add(atricleModel);
+        }
+      } else {
+        emit(GetScienceDataSuccessState());
       }
-      emit(GetScienceDataSuccessState());
     } on ServerException catch (e) {
       emit(GetScienceDataFailureState(errorMessage: e.errorModel.message));
     }
+    return scienceArticlList;
   }
 }

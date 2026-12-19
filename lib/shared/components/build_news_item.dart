@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_app/models/atricle_model.dart';
 
@@ -35,7 +36,7 @@ class NewsItem extends StatelessWidget {
             child: SizedBox(
               height: 120,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Text(
@@ -49,7 +50,9 @@ class NewsItem extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    atricleModel.publishedAt,
+                    DateFormat.MMMMEEEEd().format(
+                      DateTime.parse(atricleModel.publishedAt.toString()),
+                    ),
                     style: TextStyle(color: Colors.grey, fontSize: 15),
                   ),
                 ],
